@@ -431,3 +431,45 @@ body {
 .ph-embed-header h3 { margin: 0 0 4px; }
 .ph-embed-header p { color: var(--muted); margin: 0; max-width: 62ch; }
 .ph-embed iframe { display: block; width: 100%; height: clamp(300px, 62vw, 620px); border: 0; border-radius: 12px; background: #101923; }
+
+
+/* Paleta de petróleo, sálvia e lavanda */
+:root {
+  --bg: #dce7e4;
+  --surface: #e6eeeb;
+  --surface2: #d0e2dc;
+  --text: #1e3739;
+  --muted: #455d60;
+  --border: #aebfb9;
+  --ink-blue: #203e44;
+}
+body { background: radial-gradient(ellipse at top, #e4ebe9, transparent 40rem), var(--bg); }
+.site-header { background: #dbe7e4f5; border-color: var(--border); }
+.brand-mark { color: #d5eee5; }
+.main-nav a { color: #314c53; }
+.main-nav a:hover { background: #cbded8; color: #254748; }
+.main-nav a[aria-current="page"] { background: #34595e; border-color: #34595e; color: #ecf3ef; }
+.hero {
+  background: radial-gradient(ellipse at 90% 40%, #3c6264 0%, transparent 60%), #213a40;
+  border-color: #39565b;
+}
+.hero::before { background-image: radial-gradient(#c4e1d95c 1px, transparent 1px); }
+.hero-copy h1 { color: #eaf3ed; }
+.hero .eyebrow, .hero-copy > p { color: #c6ddd6; }
+.hero-actions .btn-primary { color: #203d42; background: #bbdcd1; border-color: #bbdcd1; }
+.hero-actions .btn-primary:hover { color: #203d42; background: #d0e8de; }
+.hero-actions .btn-text { border-color: #789e98; color: #e2eee9; }
+.hero-actions .btn-text:hover { background: #3b595c; }
+.hero-art { background: radial-gradient(ellipse at center, #a7cec947, transparent 68%); }
+.hero-art .atom-core { background: radial-gradient(circle at 32% 24%, #d5e8e0, #9cbfba 65%, #7ca5a0); }
+.card-one .topic-graphic { background: #c7dfd7; }
+.card-two .topic-graphic { background: #dcd8e6; }
+.card-three .topic-graphic { background: #d7e3cc; }
+.circle-arrow, .home-resources a { background: #d2e0da; border-color: var(--border); }
+.topic-card:hover, .home-resources a:hover { border-color: #6c9290; }
+.footer { background: #cfdfd8; border-color: var(--border); }
+.ph-embed { border-color: var(--border); }
+.ph-embed-header .btn-outline { border-color: #a6bfb6; color: #28545b; }
+@media (min-width: 880px) {
+  .home-resources { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
