@@ -131,3 +131,20 @@ document.querySelectorAll('.q-tab').forEach(btn=>btn.addEventListener('click',()
   btn.classList.add('active');
   document.querySelectorAll('.question').forEach(q=>{q.hidden=btn.dataset.filter!=='all'&&q.dataset.category!==btn.dataset.filter});
 }));
+
+document.querySelectorAll('.question[data-answer]').forEach(question => {
+  const options = question.querySelector('.exam-options');
+  const feedback = question.querySelector('.exam-feedback');
+
+  function checkAnswer() {
+    const selected = options.querySelector('input:checked');
+    if (!selected) return;
+
+    const correct = selected.value === question.dataset.answer;
+    options.dataset.result = correct ? 'correct' : 'incorrect';
+    feedback.textContent = correct ? 'Resposta correta!' : 'Resposta incorreta. Tente outra alternativa.';
+  }
+
+  options.addEventListener('change', checkAnswer);
+  window.addEventListener('pageshow', checkAnswer);
+});

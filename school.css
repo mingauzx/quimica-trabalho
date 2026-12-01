@@ -407,3 +407,21 @@ body {
   .hero { border-radius: 19px; }
   .hero-art { height: 145px; }
 }
+
+
+/* Retorno da alternativa marcada */
+.questions { align-items: start; }
+.exam-answer { margin-top: 0; }
+.exam-feedback { margin: -8px 0 14px; font-weight: 700; }
+.exam-feedback:empty { margin: 0; }
+.exam-options[data-result="correct"] .exam-option:has(input:checked) {
+  background: #d6ebdb;
+  border-color: #548569;
+}
+.exam-options[data-result="incorrect"] .exam-option:has(input:checked) {
+  background: #f0d9db;
+  border-color: #ab646e;
+}
+.exam-options[data-result="correct"] + .exam-feedback { color: #23573a; }
+.exam-options[data-result="incorrect"] + .exam-feedback { color: #8b2938; }
+.exam-answer .q-answer { padding: 14px; }
