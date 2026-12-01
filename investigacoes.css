@@ -159,3 +159,23 @@
   left: 19%; width: 56%; border-radius: 4px 4px 0 0;
   background: linear-gradient(0deg,#8a8db6,#c4c3eb);
 }
+
+@media (max-width: 620px) {
+  .main-nav, .main-nav.open {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+    padding-bottom: 8px;
+  }
+  .main-nav a {
+    min-height: 36px;
+    display: grid;
+    align-items: center;
+    padding: 4px 2px;
+    text-align: center;
+    font-size: .75rem;
+  }
+  .hero .lab-editorial::after {
+    background: linear-gradient(0deg,#102925 24%,#102925f7 43%,#102925b8 68%,#10292520 100%);
+  }
+}
