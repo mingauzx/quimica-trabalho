@@ -13,7 +13,9 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="school.css" />
+  <link rel="stylesheet" href="investigacoes.css" />
   <script src="script.js" defer></script>
+  <script src="investigacoes.js" defer></script>
 </head>
 <body>
   <div class="progress" id="progress" aria-hidden="true"></div>
@@ -38,21 +40,28 @@
     <section class="hero shell" id="inicio" data-page="inicio">
       <div class="hero-copy">
         <span class="eyebrow"><span class="status-dot"></span> IFMS · QUÍMICA 3</span>
-        <h1>Química em Movimento</h1>
-        <p>Trabalho de Química 3 sobre cinética química, equilíbrio químico e pH. Aqui reunimos as explicações, algumas atividades interativas e questões do ENEM.</p>
-        <div class="hero-actions"><a href="#explorar" class="btn btn-primary">Ver os conteúdos</a><a href="#videos" class="btn btn-text"><span class="play-icon">▶</span> Ver vídeos</a></div>
+        <h1>Química <em>em Movimento</em></h1>
+        <p>O que uma maçã cortada, uma garrafa com gás e um repolho-roxo revelam sobre química? Explore os fenômenos, teste suas previsões e pratique com questões do ENEM.</p>
+        <div class="hero-actions"><a href="#explorar" class="btn btn-primary">Explorar os temas ↓</a><a href="#enem" class="btn btn-text">Praticar para o ENEM</a></div>
         
       </div>
       <figure class="lab-editorial" aria-hidden="true"><img src="laboratorio.webp" alt="" width="1120" height="747" fetchpriority="high"></figure>
     </section>
 
     <section class="section shell topics" id="explorar" data-page="inicio">
-      <div class="section-top"><span class="kicker">01 / EXPLORE OS TEMAS</span><h2>Conteúdos do trabalho</h2><p>Escolha um dos temas abaixo para começar.</p></div>
-      <div class="topic-grid">
-        <a class="topic-card card-one" href="#cinética"><div class="topic-header"><span class="topic-index">CAPÍTULO 01</span><span class="circle-arrow">↗</span></div><div class="topic-graphic kinetics-graphic" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div><span class="topic-chip">VELOCIDADE</span><h3>Cinética Química</h3><p>O que faz uma reação acontecer mais rápido — ou mais devagar?</p></div></a>
-        <a class="topic-card card-two" href="#equilibrio"><div class="topic-header"><span class="topic-index">CAPÍTULO 02</span><span class="circle-arrow">↗</span></div><div class="topic-graphic equilibrium-graphic" aria-hidden="true"><span>A</span><strong>⇌</strong><span>B</span></div><div><span class="topic-chip">TRANSFORMAÇÃO</span><h3>Equilíbrio Químico</h3><p>Como duas reações opostas coexistem em um sistema dinâmico.</p></div></a>
-        <a class="topic-card card-three" href="#ph"><div class="topic-header"><span class="topic-index">CAPÍTULO 03</span><span class="circle-arrow">↗</span></div><div class="topic-graphic ph-graphic" aria-hidden="true"><div class="ph-beaker"><span>7.0</span><small>pH</small></div><div class="liquid"></div></div><div><span class="topic-chip">ACIDEZ & BASICIDADE</span><h3>Equilíbrio Iônico da Água</h3><p>Por que o limão é ácido e alguns produtos são básicos?</p></div></a>
-      </div>
+      <div class="field-heading"><h2>Química no cotidiano</h2><p>Escolha um fenômeno para investigar.</p></div>
+<div class="field-grid"><a class="field-card case-maca" href="#cinética">
+  <img src="imagens/maca.webp" width="506" height="1024" alt="" loading="lazy">
+  <div><span>Cinética química</span><h3>Por que a maçã escurece?</h3><b aria-hidden="true">↗</b></div>
+</a>
+<a class="field-card case-gas" href="#equilibrio">
+  <img src="imagens/gas.webp" width="506" height="1024" alt="" loading="lazy">
+  <div><span>Equilíbrio químico</span><h3>O gás escondido na bebida</h3><b aria-hidden="true">↗</b></div>
+</a>
+<a class="field-card case-repolho" href="#ph">
+  <img src="imagens/repolho.webp" width="506" height="1024" alt="" loading="lazy">
+  <div><span>Equilíbrio iônico e pH</span><h3>As cores de um indicador natural</h3><b aria-hidden="true">↗</b></div>
+</a></div>
       <div class="home-resources" aria-label="Materiais do trabalho">
         <a href="#videos"><strong>Vídeos do grupo</strong><span>Experiências do trabalho</span><b aria-hidden="true">↗</b></a>
         <a href="#enem"><strong>Praticar para o ENEM</strong><span>Quatro questões com resolução comentada</span><b aria-hidden="true">↗</b></a>
@@ -61,7 +70,43 @@
     </section>
 
     <section class="section split-section shell" id="cinética" data-page="cinética">
-      <div class="topic-heading"><span class="kicker lime">02 / CINÉTICA QUÍMICA</span><h2>Cinética química</h2><p>A cinética química investiga a velocidade das transformações e os fatores que a influenciam. Para reagir, as partículas precisam se encontrar em condições adequadas — é a ideia das <strong>colisões efetivas</strong>.</p><div class="factor-list"><div><span class="factor-icon">◉</span><div><b>Temperatura</b><small>O aquecimento aumenta a energia cinética e a fração de colisões com energia suficiente para reagir.</small></div></div><div><span class="factor-icon">▦</span><div><b>Superfície de contato</b><small>Uma área mais exposta pode facilitar o contato entre reagentes.</small></div></div><div><span class="factor-icon">✳</span><div><b>Catalisadores</b><small>Oferecem um caminho reacional de menor energia de ativação.</small></div></div><div><span class="factor-icon">◎</span><div><b>Concentração</b><small>Mais partículas por volume podem elevar a frequência de encontros.</small></div></div></div></div>
+<header class="chapter-cover case-maca" id="caso-maca">
+  <div class="chapter-story">
+    <span class="chapter-subject">Cinética química</span>
+    <h2>Por que a maçã escurece depois do corte?</h2><p>Ao cortar a fruta, você rompe células e aproxima a enzima polifenoloxidase de compostos da polpa. Na presença de oxigênio, a reação forma substâncias que dão origem aos pigmentos marrons.</p>
+    <a class="story-action" href="#oficina-maca">Testar o modelo <span aria-hidden="true">↓</span></a>
+    <a class="story-source" href="https://health.extension.wisc.edu/files/2024/11/Apple-Browning-Experiment.pdf" target="_blank" rel="noopener noreferrer">Fonte · Universidade de Wisconsin–Madison ↗</a>
+  </div>
+  <img src="imagens/maca.webp" alt="Fatias de maçã com diferentes tons na polpa exposta." width="506" height="1024" loading="lazy">
+</header>
+<div class="case-workshop case-maca" id="oficina-maca" data-workshop="maca">
+  <div class="workshop-intro"><h3>Quantas faces ficam expostas?</h3><p>Divida o mesmo volume de fruta em cubos iguais e afaste os pedaços. O desenho mostra uma camada vista de cima. A conta inclui as seis faces de cada cubo.</p></div>
+  <div class="workshop-instrument">
+    <div class="instrument-visual" aria-hidden="true"><div class="instrument-drawing"><i></i></div></div>
+    <div class="instrument-controls">
+      <label for="selector-maca">Pedaços por aresta</label>
+      <input id="selector-maca" type="range" min="1" max="4" step="1" value="1"><div class="range-ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+      <output for="selector-maca"><strong>1 cubo</strong><span>24 cm² de área total</span></output>
+    </div>
+  </div>
+</div>
+<div class="case-practice" id="pratica-maca">
+  <div class="case-challenge" data-key="1">
+    <h3>Teste sua previsão</h3>
+    <p id="pergunta-maca">Se um cubo de maçã de 2 cm de lado for dividido em oito cubos iguais e separados, o que acontece com a área total exposta?</p>
+    <div class="prediction-options" role="group" aria-labelledby="pergunta-maca">
+      <button type="button" data-choice="0" aria-pressed="false">Continua igual</button>
+      <button type="button" data-choice="1" aria-pressed="false">Dobra</button>
+      <button type="button" data-choice="2" aria-pressed="false">Fica oito vezes maior</button>
+    </div>
+    <p class="prediction-result" role="status"></p>
+    <details><summary>Ver explicação</summary><p>Cada cubinho de 1 cm tem 6 cm² de área. Os oito juntos expõem 48 cm², o dobro dos 24 cm² iniciais.</p></details>
+  </div>
+  <div class="case-calculation"><h3>Como calcular a velocidade média?</h3><p>Em outro exemplo, uma solução passa de 0,80 para 0,50 mol/L de reagente em 30 s. Para encontrar a velocidade média de consumo, divida a queda de concentração pelo intervalo de tempo.</p>
+    <details><summary>Ver cálculo e interpretação</summary><p class="case-formula">(0,80 − 0,50) ÷ 30 = 0,010 mol/(L·s)</p><p>Esse valor descreve o intervalo inteiro. Para descobrir se a reação acelerou ou desacelerou, compare intervalos menores.</p></details>
+  </div>
+</div>
+      <div class="topic-heading"><span class="kicker lime">02 / CINÉTICA QUÍMICA</span><h3 class="theory-heading">O que controla a velocidade?</h3><p>A cinética química investiga a velocidade das transformações e os fatores que a influenciam. Para reagir, as partículas precisam se encontrar em condições adequadas — é a ideia das <strong>colisões efetivas</strong>.</p><div class="factor-list"><div><span class="factor-icon">◉</span><div><b>Temperatura</b><small>O aquecimento aumenta a energia cinética e a fração de colisões com energia suficiente para reagir.</small></div></div><div><span class="factor-icon">▦</span><div><b>Superfície de contato</b><small>Uma área mais exposta pode facilitar o contato entre reagentes.</small></div></div><div><span class="factor-icon">✳</span><div><b>Catalisadores</b><small>Oferecem um caminho reacional de menor energia de ativação.</small></div></div><div><span class="factor-icon">◎</span><div><b>Concentração</b><small>Mais partículas por volume podem elevar a frequência de encontros.</small></div></div></div></div>
       <div class="lab-panel"><div class="lab-top"><div><span class="live-pill"><span class="live-dot"></span> SIMULADOR</span><h3>Laboratório de cinética</h3><p>Explore como os fatores podem influenciar a rapidez de uma reação.</p></div><span class="lab-symbol">↗</span></div><div class="simulation-stage"><div class="simulation-label"><span>VISUALIZAÇÃO DE PARTÍCULAS</span><span>MODELO ILUSTRATIVO</span></div><div id="particles" class="particles" aria-hidden="true"></div><div class="stage-floor"></div></div><div class="lab-controls"><div class="range-heading"><label for="temperature">Temperatura ilustrativa</label><output id="temperature-value" for="temperature">40 °C</output></div><input id="temperature" type="range" min="10" max="90" value="40" step="10"/><div class="toggle-line"><span>Superfície de contato maior</span><label class="switch"><input type="checkbox" id="surface"/><span></span></label></div><div class="toggle-line"><span>Presença de catalisador</span><label class="switch"><input type="checkbox" id="catalyst"/><span></span></label></div><div class="simulation-result"><div><small>ÍNDICE DE VELOCIDADE RELATIVA</small><strong id="speed-value">1,0×</strong></div><div class="meter"><span id="speed-bar"></span></div></div><p class="lab-disclaimer">Modelo conceitual para aprendizagem. Os valores não representam medições experimentais nem uma lei universal.</p></div></div>
     <figure class="study-chart energy-chart">
   <h4>O caminho da reação</h4>
@@ -74,11 +119,47 @@
   </svg>
   <div class="chart-legend"><span>Sem catalisador</span><span>Com catalisador</span></div>
   <figcaption>O catalisador oferece um caminho com menor energia de ativação. Os níveis de energia dos reagentes e dos produtos ficam iguais aos do caminho original.</figcaption>
-</figure><aside class="content-sources" aria-label="Referências bibliográficas de cinética química"><h3>Referências deste conteúdo</h3><p>BROWN, T. L. et al. <cite>Química: a ciência central.</cite> 13. ed. Pearson, 2016.</p><p>FLOWERS, P. et al. <cite>Chemistry 2e.</cite> Houston: OpenStax, 2019. Seção 12.2. <a href="https://openstax.org/books/chemistry-2e/pages/12-2-factors-affecting-reaction-rates" target="_blank" rel="noopener noreferrer">Ler a fonte ↗</a>. Acesso em: 23 out. 2026.</p></aside></section>
+</figure><aside class="content-sources" aria-label="Referências bibliográficas de cinética química"><h3>Referências deste conteúdo</h3><p>BROWN, T. L. et al. <cite>Química: a ciência central.</cite> 13. ed. Pearson, 2016.</p><p>FLOWERS, P. et al. <cite>Chemistry 2e.</cite> Houston: OpenStax, 2019. Seção 12.2. <a href="https://openstax.org/books/chemistry-2e/pages/12-2-factors-affecting-reaction-rates" target="_blank" rel="noopener noreferrer">Ler a fonte ↗</a>. Acesso em: 23 out. 2026.</p><p>UNIVERSITY OF WISCONSIN–MADISON. <cite>Apple Browning Experiment.</cite> <a href="https://health.extension.wisc.edu/files/2024/11/Apple-Browning-Experiment.pdf" target="_blank" rel="noopener noreferrer">Consultar atividade ↗</a></p></aside></section>
 
     
 
-    <section class="section shell equilibrium-section" id="equilibrio" data-page="equilibrio"><div class="section-top"><span class="kicker sky">03 / EQUILÍBRIO QUÍMICO</span><h2>Equilíbrio químico</h2><p>Em uma reação reversível, reagentes formam produtos e os produtos também podem voltar a formar reagentes. No equilíbrio dinâmico, as velocidades dos dois sentidos se igualam — não significa que as quantidades sejam necessariamente iguais.</p></div><section class="equilibrium-atlas" aria-labelledby="atlas-title">
+    <section class="section shell equilibrium-section" id="equilibrio" data-page="equilibrio">
+<header class="chapter-cover case-gas" id="caso-gas">
+  <div class="chapter-story">
+    <span class="chapter-subject">Equilíbrio químico</span>
+    <h2>De onde vêm as bolhas ao abrir uma garrafa?</h2><p>Na garrafa fechada há CO₂ dissolvido e CO₂ no espaço acima do líquido. Quando a tampa sai, a pressão parcial do gás sobre a bebida cai. Parte do CO₂ escapa do líquido e forma bolhas.</p>
+    <a class="story-action" href="#oficina-gas">Testar o modelo <span aria-hidden="true">↓</span></a>
+    <a class="story-source" href="https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle" target="_blank" rel="noopener noreferrer">Fonte · OpenStax · Chemistry 2e ↗</a>
+  </div>
+  <img src="imagens/gas.webp" alt="Garrafa de água gaseificada com pequenas bolhas junto ao vidro." width="506" height="1024" loading="lazy">
+</header>
+<div class="case-workshop case-gas" id="oficina-gas" data-workshop="gas">
+  <div class="workshop-intro"><h3>Pressão e gás dissolvido</h3><p>Compare estados de equilíbrio à mesma temperatura. Tome a concentração a 1 bar como referência. A coluna representa a quantidade relativa de CO₂ dissolvido.</p></div>
+  <div class="workshop-instrument">
+    <div class="instrument-visual" aria-hidden="true"><div class="instrument-drawing"><i></i></div></div>
+    <div class="instrument-controls">
+      <label for="selector-gas">Pressão parcial de CO₂</label>
+      <input id="selector-gas" type="range" min="1" max="4" step="1" value="1"><div class="range-ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+      <output for="selector-gas"><strong>1 bar</strong><span>1× a concentração de referência</span></output>
+    </div>
+  </div>
+</div>
+<div class="case-practice" id="pratica-gas">
+  <div class="case-challenge" data-key="2">
+    <h3>Teste sua previsão</h3>
+    <p id="pergunta-gas">Em duas garrafas à mesma temperatura, a pressão parcial de CO₂ é de 2 bar em uma e de 1 bar na outra. Segundo o modelo de Henry, qual comporta mais CO₂ dissolvido no equilíbrio?</p>
+    <div class="prediction-options" role="group" aria-labelledby="pergunta-gas">
+      <button type="button" data-choice="0" aria-pressed="false">A de 1 bar</button>
+      <button type="button" data-choice="1" aria-pressed="false">As duas igualmente</button>
+      <button type="button" data-choice="2" aria-pressed="false">A de 2 bar</button>
+    </div>
+    <p class="prediction-result" role="status"></p>
+    <details><summary>Ver explicação</summary><p>Mantendo a temperatura, a concentração de gás dissolvido no equilíbrio é proporcional à sua pressão parcial sobre o líquido.</p></details>
+  </div>
+  <div class="case-calculation"><h3>Como prever o sentido de uma reação?</h3><p>Para uma reação modelo A ⇌ B, suponha Kc = 2. Se [A] = 0,50 mol/L e [B] = 0,25 mol/L no instante observado, calcule o quociente Qc com as concentrações desse instante.</p>
+    <details><summary>Ver cálculo e interpretação</summary><p class="case-formula">Qc = [B] / [A] = 0,25 / 0,50 = 0,50</p><p>Como Qc < Kc, a reação favorece a formação de B até o quociente atingir 2. Se Qc fosse maior que Kc, o sentido favorecido seria o inverso.</p></details>
+  </div>
+</div><div class="section-top"><span class="kicker sky">03 / EQUILÍBRIO QUÍMICO</span><h3 class="theory-heading">Quando as velocidades se igualam</h3><p>Em uma reação reversível, reagentes formam produtos e os produtos também podem voltar a formar reagentes. No equilíbrio dinâmico, as velocidades dos dois sentidos se igualam — não significa que as quantidades sejam necessariamente iguais.</p></div><section class="equilibrium-atlas" aria-labelledby="atlas-title">
   <div class="atlas-intro"><h3 id="atlas-title">Equilíbrio em dois gráficos</h3><p>Veja como as velocidades e as concentrações mudam ao longo do tempo num sistema que parte de reagentes. Os gráficos são qualitativos.</p></div>
   <div class="atlas-graphs"><figure class="study-chart">
   <h4>Velocidade das reações</h4>
@@ -109,7 +190,43 @@
 </figure></div>
 </section><div class="equilibrium-layout"><div class="equation-card"><div class="equation-head"><span>REAÇÃO REVERSÍVEL</span><span>MODELO DIDÁTICO</span></div><div class="equation-visual"><div class="molecule-pill" id="reactant-symbol">A + B</div><div class="reaction-arrows">⇌<span>IDA / VOLTA</span></div><div class="molecule-pill product-pill" id="product-symbol">C</div></div><p>O <strong>Princípio de Le Chatelier</strong> diz que, quando um sistema em equilíbrio sofre uma perturbação, ele tende a responder de forma a reduzir o efeito dessa alteração.</p><div class="le-controls" role="group" aria-label="Perturbações no equilíbrio"><button class="perturb active" data-equilibrium="normal">Equilíbrio inicial</button><button class="perturb" data-equilibrium="reagent">Adicionar reagente</button><button class="perturb" data-equilibrium="product">Retirar produto</button></div><div class="response-box" aria-live="polite"><span class="response-dot"></span><p id="equilibrium-response">No equilíbrio dinâmico, as reações direta e inversa ocorrem à mesma velocidade.</p></div></div><div class="equilibrium-notes"><div class="note"><span class="note-number">01</span><div><h4>Concentração</h4><p>Adicionar um reagente pode favorecer o consumo desse reagente. Retirar um produto pode favorecer sua reposição.</p></div></div><div class="note"><span class="note-number">02</span><div><h4>Temperatura</h4><p>O aquecimento favorece o sentido endotérmico da reação; o resfriamento, o exotérmico.</p></div></div><div class="note"><span class="note-number">03</span><div><h4>Pressão e gases</h4><p>A temperatura constante, comprimir um sistema gasoso favorece o lado com menos mols de gás; expandi-lo favorece o lado com mais. Se os dois lados têm o mesmo número de mols gasosos, essa mudança não desloca o equilíbrio.</p></div></div><div class="note important"><span class="note-number">!</span><div><h4>E os catalisadores?</h4><p>Aceleram a chegada ao equilíbrio, mas não alteram sua posição final nas mesmas condições.</p></div></div></div></div><aside class="content-sources" aria-label="Referências bibliográficas de equilíbrio químico"><h3>Referências deste conteúdo</h3><p>BROWN, T. L. et al. <cite>Química: a ciência central.</cite> 13. ed. Pearson, 2016.</p><p>FLOWERS, P. et al. <cite>Chemistry 2e.</cite> Houston: OpenStax, 2019. Seção 13.3. <a href="https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle" target="_blank" rel="noopener noreferrer">Ler a fonte ↗</a>. Acesso em: 23 out. 2026.</p></aside></section>
 
-    <section class="section ph-section" id="ph" data-page="ph"><div class="shell"><div class="section-top"><span class="kicker coral">04 / EQUILÍBRIO IÔNICO DA ÁGUA</span><h2>Equilíbrio iônico da água</h2><p>A água sofre autoionização: <strong>2 H₂O ⇌ H₃O⁺ + OH⁻</strong>. O pH representa a acidez relacionada ao íon hidrônio, enquanto o pOH está relacionado à concentração de íons hidróxido. Em soluções aquosas a 25 °C, <strong>pH + pOH = 14</strong>. Para soluções diluídas, usamos aproximadamente <strong>pH = −log[H₃O⁺]</strong> e <strong>pOH = −log[OH⁻]</strong>. Nessa temperatura, pH menor que 7 indica meio ácido; pH igual a 7, neutro; e pH maior que 7, básico. Uma unidade a menos de pH corresponde a cerca de dez vezes mais H₃O⁺.</p></div><div class="ph-lab"><div class="ph-interactive"><div class="ph-top"><span>ESCALA DE pH</span><span class="ph-live">INTERATIVO <b>●</b></span></div><div class="ph-readout"><div><small>VALOR SELECIONADO</small><strong id="ph-value">7,0</strong><span id="ph-type">Neutro</span></div><div class="ph-math"><div><small>pOH</small><strong id="poh-value">7,0</strong></div><div><small>[H₃O⁺] APROX.</small><strong id="h-value">1 × 10⁻⁷</strong><span>mol/L</span></div></div></div><label class="sr-only" for="ph-slider">Selecionar valor do pH de 0 a 14</label><input id="ph-slider" type="range" min="0" max="14" value="7" step="0.5" class="ph-slider"/><div class="ph-scale-labels"><span>0 <small>ÁCIDO</small></span><span>7 <small>NEUTRO</small></span><span>14 <small>BÁSICO</small></span></div><div class="ph-tip" id="ph-tip">pH 7 indica neutralidade a 25 °C: concentrações de H₃O⁺ e OH⁻ são iguais.</div></div><div class="substances"><h3>Onde encontramos?</h3><p>Valores aproximados. Podem variar conforme a composição, diluição e fabricante.</p><button class="substance" data-ph="2"><span class="substance-emoji">🍋</span><span><b>Suco de limão</b><small>Ácido</small></span><strong>≈ 2,0 ↗</strong></button><button class="substance" data-ph="6.5"><span class="substance-emoji">🥛</span><span><b>Leite</b><small>Levemente ácido</small></span><strong>≈ 6,5 ↗</strong></button><button class="substance" data-ph="7"><span class="substance-emoji">💧</span><span><b>Água pura</b><small>Neutra a 25 °C</small></span><strong>7,0 ↗</strong></button><button class="substance" data-ph="9.5"><span class="substance-emoji">🫧</span><span><b>Sabonete comum</b><small>Frequentemente básico</small></span><strong>≈ 9,5 ↗</strong></button><div class="substance-caveat">Cosméticos e produtos de limpeza não possuem um pH único: depende da formulação. Nunca misture produtos de limpeza.</div></div></div><figure class="study-chart ph-comparison">
+    <section class="section ph-section" id="ph" data-page="ph"><div class="shell">
+<header class="chapter-cover case-repolho" id="caso-repolho">
+  <div class="chapter-story">
+    <span class="chapter-subject">Equilíbrio iônico e pH</span>
+    <h2>Como o repolho-roxo revela a acidez?</h2><p>O repolho-roxo contém antocianinas, pigmentos que mudam de cor conforme o meio. Uma amostra do extrato pode ficar rosada em meio ácido e azulada ou esverdeada em meio básico.</p>
+    <a class="story-action" href="#oficina-repolho">Testar o modelo <span aria-hidden="true">↓</span></a>
+    <a class="story-source" href="https://www.acs.org/education/activities/red-cabbage-indicator.html" target="_blank" rel="noopener noreferrer">Fonte · American Chemical Society ↗</a>
+  </div>
+  <img src="imagens/repolho.webp" alt="Repolho-roxo cortado e amostras de indicador com cores diferentes." width="506" height="1024" loading="lazy">
+</header>
+<div class="case-workshop case-repolho" id="oficina-repolho" data-workshop="repolho">
+  <div class="workshop-intro"><h3>Leia as cores do indicador</h3><p>Selecione uma solução para prever a tonalidade do extrato de repolho. As cores são ilustrativas e variam com o preparo. Os valores de pH são exemplos a 25 °C.</p></div>
+  <div class="workshop-instrument">
+    <div class="instrument-visual" aria-hidden="true"><div class="instrument-drawing"><i></i></div></div>
+    <div class="instrument-controls">
+      <label for="selector-repolho">Escolha uma amostra</label>
+      <select id="selector-repolho"><option value="0">Solução ácida · pH 3</option><option value="1" selected>Solução neutra · pH 7</option><option value="2">Solução básica · pH 10</option></select>
+      <output for="selector-repolho"><strong>pH 7 · neutro</strong><span>Violeta · pOH 7</span></output>
+    </div>
+  </div>
+</div>
+<div class="case-practice" id="pratica-repolho">
+  <div class="case-challenge" data-key="0">
+    <h3>Teste sua previsão</h3>
+    <p id="pergunta-repolho">Duas soluções aquosas diluídas estão a 25 °C. Uma tem pH 3 e a outra, pH 5. Qual delas tem mais H₃O⁺ e por qual fator?</p>
+    <div class="prediction-options" role="group" aria-labelledby="pergunta-repolho">
+      <button type="button" data-choice="0" aria-pressed="false">A de pH 3, por 100×</button>
+      <button type="button" data-choice="1" aria-pressed="false">A de pH 5, por 100×</button>
+      <button type="button" data-choice="2" aria-pressed="false">A de pH 3, por 2×</button>
+    </div>
+    <p class="prediction-result" role="status"></p>
+    <details><summary>Ver explicação</summary><p>Cada unidade a menos multiplica a concentração de H₃O⁺ por 10. Duas unidades correspondem a 10 × 10 = 100.</p></details>
+  </div>
+  <div class="case-calculation"><h3>Qual é o efeito de uma diluição de dez vezes?</h3><p>Uma solução diluída de ácido forte monoprótico tem [H₃O⁺] ≈ 0,010 mol/L. Ao completar 10 mL dessa solução com água até 100 mL, sua concentração cai a um décimo do valor inicial.</p>
+    <details><summary>Ver cálculo e interpretação</summary><p class="case-formula">0,010 × 10 / 100 = 0,0010 mol/L</p><p>O pH passa de aproximadamente 2 para 3. A solução continua ácida, com uma concentração de H₃O⁺ dez vezes menor.</p></details>
+  </div>
+</div><div class="section-top"><span class="kicker coral">04 / EQUILÍBRIO IÔNICO DA ÁGUA</span><h3 class="theory-heading">Como pH e pOH se relacionam</h3><p>A água sofre autoionização: <strong>2 H₂O ⇌ H₃O⁺ + OH⁻</strong>. O pH representa a acidez relacionada ao íon hidrônio, enquanto o pOH está relacionado à concentração de íons hidróxido. Em soluções aquosas a 25 °C, <strong>pH + pOH = 14</strong>. Para soluções diluídas, usamos aproximadamente <strong>pH = −log[H₃O⁺]</strong> e <strong>pOH = −log[OH⁻]</strong>. Nessa temperatura, pH menor que 7 indica meio ácido; pH igual a 7, neutro; e pH maior que 7, básico. Uma unidade a menos de pH corresponde a cerca de dez vezes mais H₃O⁺.</p></div><div class="ph-lab"><div class="ph-interactive"><div class="ph-top"><span>ESCALA DE pH</span><span class="ph-live">INTERATIVO <b>●</b></span></div><div class="ph-readout"><div><small>VALOR SELECIONADO</small><strong id="ph-value">7,0</strong><span id="ph-type">Neutro</span></div><div class="ph-math"><div><small>pOH</small><strong id="poh-value">7,0</strong></div><div><small>[H₃O⁺] APROX.</small><strong id="h-value">1 × 10⁻⁷</strong><span>mol/L</span></div></div></div><label class="sr-only" for="ph-slider">Selecionar valor do pH de 0 a 14</label><input id="ph-slider" type="range" min="0" max="14" value="7" step="0.5" class="ph-slider"/><div class="ph-scale-labels"><span>0 <small>ÁCIDO</small></span><span>7 <small>NEUTRO</small></span><span>14 <small>BÁSICO</small></span></div><div class="ph-tip" id="ph-tip">pH 7 indica neutralidade a 25 °C: concentrações de H₃O⁺ e OH⁻ são iguais.</div></div><div class="substances"><h3>Onde encontramos?</h3><p>Valores aproximados. Podem variar conforme a composição, diluição e fabricante.</p><button class="substance" data-ph="2"><span class="substance-emoji">🍋</span><span><b>Suco de limão</b><small>Ácido</small></span><strong>≈ 2,0 ↗</strong></button><button class="substance" data-ph="6.5"><span class="substance-emoji">🥛</span><span><b>Leite</b><small>Levemente ácido</small></span><strong>≈ 6,5 ↗</strong></button><button class="substance" data-ph="7"><span class="substance-emoji">💧</span><span><b>Água pura</b><small>Neutra a 25 °C</small></span><strong>7,0 ↗</strong></button><button class="substance" data-ph="9.5"><span class="substance-emoji">🫧</span><span><b>Sabonete comum</b><small>Frequentemente básico</small></span><strong>≈ 9,5 ↗</strong></button><div class="substance-caveat">Cosméticos e produtos de limpeza não possuem um pH único: depende da formulação. Nunca misture produtos de limpeza.</div></div></div><figure class="study-chart ph-comparison">
   <div><h4>Quanto muda de pH 7 para pH 5?</h4><figcaption>Cada unidade a menos multiplica por 10 a concentração aproximada de H₃O⁺. Compare as três soluções.</figcaption></div>
   <ol>
     <li><b>pH 7</b><span>10⁻⁷ mol/L</span></li>
@@ -122,7 +239,7 @@
     <a href="https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_all.html?locale=pt_BR" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Abrir em nova aba ↗</a>
   </div>
   <iframe src="https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_all.html?locale=pt_BR" title="Escala de pH — simulador interativo do PhET" loading="lazy" allowfullscreen></iframe>
-</section><aside class="content-sources" aria-label="Referências bibliográficas de pH e pOH"><h3>Referências deste conteúdo</h3><p>BROWN, T. L. et al. <cite>Química: a ciência central.</cite> 13. ed. Pearson, 2016.</p><p>FLOWERS, P. et al. <cite>Chemistry 2e.</cite> Houston: OpenStax, 2019. Seção 14.2. <a href="https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh" target="_blank" rel="noopener noreferrer">Ler a fonte ↗</a>. Acesso em: 23 out. 2026.</p></aside></div></section>
+</section><aside class="content-sources" aria-label="Referências bibliográficas de pH e pOH"><h3>Referências deste conteúdo</h3><p>BROWN, T. L. et al. <cite>Química: a ciência central.</cite> 13. ed. Pearson, 2016.</p><p>FLOWERS, P. et al. <cite>Chemistry 2e.</cite> Houston: OpenStax, 2019. Seção 14.2. <a href="https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh" target="_blank" rel="noopener noreferrer">Ler a fonte ↗</a>. Acesso em: 23 out. 2026.</p><p>AMERICAN CHEMICAL SOCIETY. <cite>Red Cabbage Indicator.</cite> <a href="https://www.acs.org/education/activities/red-cabbage-indicator.html" target="_blank" rel="noopener noreferrer">Consultar atividade ↗</a></p></aside></div></section>
 
     <section class="section shell videos-section" id="videos" data-page="videos"><div class="section-top"><span class="kicker lime">05 / EXPERIMENTOS EM VÍDEO</span><h2>Vídeos do grupo</h2><p>Espaço para dois registros audiovisuais a serem produzidos pela equipe: um experimento prático seguro e uma observação de um fenômeno cotidiano, abordando temas diferentes.</p></div><div class="video-grid"><article class="video-card"><div class="video-display"><div class="video-noise"></div><div class="video-center"><span class="video-placeholder-icon">▶</span><strong>Vídeo do experimento</strong><small>Espaço reservado para gravação autoral</small></div><span class="video-time">VÍDEO 01 / CINÉTICA</span></div><div class="video-description"><span class="video-category">EXPERIMENTO PRÁTICO</span><h3>Investigando a velocidade</h3><p>A equipe apresentará um experimento seguro envolvendo um dos fatores da cinética química, com explicação das observações.</p></div></article><article class="video-card"><div class="video-display video-two"><div class="video-noise"></div><div class="video-center"><span class="video-placeholder-icon">▶</span><strong>Vídeo do cotidiano</strong><small>Espaço reservado para gravação autoral</small></div><span class="video-time">VÍDEO 02 / EQUILÍBRIO & pH</span></div><div class="video-description"><span class="video-category">OBSERVAÇÃO COTIDIANA</span><h3>Química além do laboratório</h3><p>A equipe explicará um fenômeno químico cotidiano associado ao equilíbrio ou à acidez, complementando o primeiro vídeo.</p></div></article></div></section>
 
