@@ -425,3 +425,9 @@ body {
 .exam-options[data-result="correct"] + .exam-feedback { color: #23573a; }
 .exam-options[data-result="incorrect"] + .exam-feedback { color: #8b2938; }
 .exam-answer .q-answer { padding: 14px; }
+
+.ph-embed { margin-top: 24px; padding: clamp(14px, 3vw, 24px); border: 1px solid var(--border); border-radius: 18px; background: var(--surface); scroll-margin-top: 95px; }
+.ph-embed-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: center; margin-bottom: 16px; }
+.ph-embed-header h3 { margin: 0 0 4px; }
+.ph-embed-header p { color: var(--muted); margin: 0; max-width: 62ch; }
+.ph-embed iframe { display: block; width: 100%; height: clamp(300px, 62vw, 620px); border: 0; border-radius: 12px; background: #101923; }
