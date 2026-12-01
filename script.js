@@ -6,17 +6,37 @@ window.addEventListener('scroll', () => {
   progress.style.width = (max > 0 ? (scrollY / max * 100) : 0) + '%';
 }, {passive:true});
 
-const menuToggle = $('menu-toggle');
-const mainNav = $('main-nav');
-menuToggle.addEventListener('click', () => {
-  const open = mainNav.classList.toggle('open');
-  menuToggle.setAttribute('aria-expanded', String(open));
-  menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-});
-mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  mainNav.classList.remove('open');
-  menuToggle.setAttribute('aria-expanded','false');
-}));
+const sections = [...document.querySelectorAll('main > [data-page]')];
+const navigation = [...$('main-nav').querySelectorAll('a')];
+
+function showPage() {
+  let targetId = 'inicio';
+  try {
+    targetId = decodeURIComponent(location.hash.slice(1)) || targetId;
+  } catch {
+    // A malformed shared link falls back to the home page.
+  }
+
+  const target = $(targetId);
+  const page = target?.closest('[data-page]')?.dataset.page || 'inicio';
+  sections.forEach(section => { section.hidden = section.dataset.page !== page; });
+  navigation.forEach(link => {
+    if (decodeURIComponent(link.hash.slice(1)) === page) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+
+  if (targetId === 'explorar' || (target && target.id !== page && target.closest('[data-page]'))) {
+    target.scrollIntoView({ behavior: 'instant' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+}
+
+window.addEventListener('hashchange', showPage);
+showPage();
 
 const particles = $('particles');
 for (let i=0;i<31;i++) {
