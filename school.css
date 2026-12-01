@@ -141,3 +141,55 @@ h1, h2, h3, .brand { font-family: 'Space Grotesk', Arial, sans-serif; }
   .hero-copy h1 { max-width: none; }
   .hero-art { height: 165px; max-width: none; }
 }
+
+
+/* Equipe e atalhos da página inicial */
+.team-grid, .home-resources {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+}
+.team-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  list-style: none;
+}
+.team-card, .home-resources a {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.team-photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: radial-gradient(circle at 28% 20%, #dbe8f1, #acc8de);
+  color: #365e7b;
+  font: 700 clamp(32px, 5vw, 54px) 'Space Grotesk', Arial, sans-serif;
+}
+.team-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--portrait) center 35% / cover no-repeat;
+}
+.team-details { padding: 16px 20px 20px; }
+.team-details h3 { margin: 0 0 4px; font-size: 1.18rem; }
+.team-details p { margin: 0; color: var(--muted); font-size: .9rem; }
+.home-resources {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  margin-top: 20px;
+}
+.home-resources a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
+  padding: 16px 18px;
+}
+.home-resources a:hover { border-color: #6d98b6; background: var(--surface2); }
+.home-resources a span { color: var(--muted); font-size: .9rem; grid-column: 1; }
+.home-resources a b { color: var(--sky); grid-column: 2; grid-row: 1 / 3; }
