@@ -80,13 +80,19 @@
   <img src="imagens/maca.webp" alt="Fatias de maçã com diferentes tons na polpa exposta." width="506" height="1024" loading="lazy">
 </header>
 <div class="case-workshop case-maca" id="oficina-maca" data-workshop="maca">
-  <div class="workshop-intro"><h3>Quanto aumenta a área exposta?</h3><p>Comece com um cubo de fruta de 2 cm de lado. Divida-o em cubos iguais e afaste os pedaços. O desenho mostra uma camada vista de cima. A conta inclui as seis faces de cada cubo.</p></div>
+  <div class="workshop-intro"><h3>Quanto aumenta a área exposta?</h3><p>Comece com um cubo de fruta de 2 cm de lado. Divida-o em cubos iguais e afaste os pedaços. Observe as novas faces entre os pedaços. A área total inclui as seis faces de cada cubo.</p></div>
   <div class="workshop-instrument">
-    <div class="instrument-visual" aria-hidden="true"><div class="instrument-drawing"><i></i></div></div>
+    <div class="instrument-visual" aria-hidden="true"><svg viewBox="0 0 420 276" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="fruit-grain" patternUnits="userSpaceOnUse" width="16" height="13"><ellipse cx="3" cy="5" rx=".9" ry=".6" fill="#fff3c1"/><circle cx="11" cy="10" r=".65" fill="#ba8658"/></pattern>
+  </defs>
+  <ellipse cx="208" cy="236" rx="119" ry="15" class="scene-shadow"/>
+  <g class="cube-pieces"></g>
+</svg></div>
     <div class="instrument-controls">
       <label for="selector-maca">Pedaços por aresta</label>
       <input id="selector-maca" type="range" min="1" max="4" step="1" value="1"><div class="range-ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
-      <output for="selector-maca"><strong>1 cubo</strong><span>24 cm² de área total</span></output>
+      <output for="selector-maca"><strong>24 cm²</strong><span>1 cubo · 1× a área inicial</span></output>
     </div>
   </div>
 </div>
@@ -134,13 +140,25 @@
   <img src="imagens/gas.webp" alt="Garrafa de água gaseificada com pequenas bolhas junto ao vidro." width="506" height="1024" loading="lazy">
 </header>
 <div class="case-workshop case-gas" id="oficina-gas" data-workshop="gas">
-  <div class="workshop-intro"><h3>Pressão e gás dissolvido</h3><p>Compare estados de equilíbrio à mesma temperatura. Tome a concentração a 1 bar como referência. A coluna representa a quantidade relativa de CO₂ dissolvido.</p></div>
+  <div class="workshop-intro"><h3>Pressão e gás dissolvido</h3><p>Compare estados de equilíbrio à mesma temperatura. Tome a concentração a 1 bar como referência. Os pontos dentro da garrafa representam a concentração relativa de CO₂ dissolvido.</p></div>
   <div class="workshop-instrument">
-    <div class="instrument-visual" aria-hidden="true"><div class="instrument-drawing"><i></i></div></div>
+    <div class="instrument-visual" aria-hidden="true"><svg viewBox="0 0 420 276" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="glass-bottle"><stop stop-color="#cadcf7" stop-opacity=".22"/><stop offset=".28" stop-color="#96abce" stop-opacity=".04"/><stop offset="1" stop-color="#d8ebef" stop-opacity=".17"/></linearGradient>
+    <linearGradient id="bottle-water" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#a8d2d6" stop-opacity=".55"/><stop offset="1" stop-color="#5a99ab" stop-opacity=".42"/></linearGradient>
+    <clipPath id="bottle-shape"><path d="M146 42H191V68C191 89 217 96 220 118V221Q220 236 204 237H132Q117 236 117 221V119C118 97 146 89 146 68Z"/></clipPath>
+  </defs>
+  <ellipse cx="174" cy="242" rx="75" ry="8" class="scene-shadow"/>
+  <g clip-path="url(#bottle-shape)"><rect x="115" y="40" width="108" height="201" fill="url(#glass-bottle)"/><path d="M116 121Q140 118 169 121T223 121V240H116Z" fill="url(#bottle-water)"/><g class="dissolved-points"></g></g>
+  <path d="M146 42H191V68C191 89 217 96 220 118V221Q220 236 204 237H132Q117 236 117 221V119C118 97 146 89 146 68Z" fill="none" stroke="#c5d9ea" stroke-width="2.5"/>
+  <path d="M127 140V207M132 105Q138 96 147 90" fill="none" stroke="#d4edf3" stroke-width="3" opacity=".65" stroke-linecap="round"/>
+  <rect x="141" y="29" width="55" height="15" rx="4" fill="#bbc4dd"/><path d="M148 32v9m8-9v9m8-9v9m8-9v9m8-9v9m8-9v9" stroke="#64728f" stroke-width="2"/>
+  <path d="M206 147H246l13-13h45" class="scene-line"/><text x="252" y="117" class="scene-note">CO₂ dissolvido</text>
+</svg></div>
     <div class="instrument-controls">
       <label for="selector-gas">Pressão parcial de CO₂</label>
       <input id="selector-gas" type="range" min="1" max="4" step="1" value="1"><div class="range-ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
-      <output for="selector-gas"><strong>1 bar</strong><span>1× a concentração de referência</span></output>
+      <output for="selector-gas"><strong>1×</strong><span>Concentração relativa a 1 bar, com temperatura fixa</span></output>
     </div>
   </div>
 </div>
@@ -203,7 +221,32 @@
 <div class="case-workshop case-repolho" id="oficina-repolho" data-workshop="repolho">
   <div class="workshop-intro"><h3>Leia as cores do indicador</h3><p>Selecione uma solução para prever a tonalidade do extrato de repolho. As cores são ilustrativas e variam com o preparo. Os valores de pH são exemplos a 25 °C.</p></div>
   <div class="workshop-instrument">
-    <div class="instrument-visual" aria-hidden="true"><div class="instrument-drawing"><i></i></div></div>
+    <div class="instrument-visual" aria-hidden="true"><svg viewBox="0 0 420 276" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="glass-wall"><stop stop-color="#fff" stop-opacity=".2"/><stop offset=".23" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></linearGradient></defs>
+  <ellipse cx="209" cy="231" rx="153" ry="12" class="scene-shadow"/>
+  <g class="indicator-glass" data-sample="0" transform="translate(75 66)">
+    <path d="M-5 11Q4 17 7 30L11 133Q12 141 20 141H60Q69 141 70 133L74 16Q50 9 17 15Z" fill="url(#glass-wall)" stroke="#d4d4e0" stroke-width="1.6"/>
+    <path d="M10 68Q20 62 42 66T71 67L68 132Q67 139 60 139H20Q13 139 13 132Z" fill="#e2789a" opacity=".88"/>
+    <ellipse cx="40.6" cy="67" rx="30" ry="3.5" fill="#e2789a"/>
+    <path d="M17 34l2 71M60 41h8m-6 12h6m-8 36h7" fill="none" stroke="#e6e3f1" opacity=".65" stroke-linecap="round"/>
+    <text x="40" y="170" text-anchor="middle" class="scene-note">Ácido</text>
+    <path class="sample-mark" d="M19 179h42" stroke="#e2789a" stroke-width="3" stroke-linecap="round"/>
+  </g><g class="indicator-glass" data-sample="1" transform="translate(171 66)">
+    <path d="M-5 11Q4 17 7 30L11 133Q12 141 20 141H60Q69 141 70 133L74 16Q50 9 17 15Z" fill="url(#glass-wall)" stroke="#d4d4e0" stroke-width="1.6"/>
+    <path d="M10 68Q20 62 42 66T71 67L68 132Q67 139 60 139H20Q13 139 13 132Z" fill="#af81d3" opacity=".88"/>
+    <ellipse cx="40.6" cy="67" rx="30" ry="3.5" fill="#af81d3"/>
+    <path d="M17 34l2 71M60 41h8m-6 12h6m-8 36h7" fill="none" stroke="#e6e3f1" opacity=".65" stroke-linecap="round"/>
+    <text x="40" y="170" text-anchor="middle" class="scene-note">Neutro</text>
+    <path class="sample-mark" d="M19 179h42" stroke="#af81d3" stroke-width="3" stroke-linecap="round"/>
+  </g><g class="indicator-glass" data-sample="2" transform="translate(267 66)">
+    <path d="M-5 11Q4 17 7 30L11 133Q12 141 20 141H60Q69 141 70 133L74 16Q50 9 17 15Z" fill="url(#glass-wall)" stroke="#d4d4e0" stroke-width="1.6"/>
+    <path d="M10 68Q20 62 42 66T71 67L68 132Q67 139 60 139H20Q13 139 13 132Z" fill="#57b3ab" opacity=".88"/>
+    <ellipse cx="40.6" cy="67" rx="30" ry="3.5" fill="#57b3ab"/>
+    <path d="M17 34l2 71M60 41h8m-6 12h6m-8 36h7" fill="none" stroke="#e6e3f1" opacity=".65" stroke-linecap="round"/>
+    <text x="40" y="170" text-anchor="middle" class="scene-note">Básico</text>
+    <path class="sample-mark" d="M19 179h42" stroke="#57b3ab" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg></div>
     <div class="instrument-controls">
       <label for="selector-repolho">Escolha uma amostra</label>
       <select id="selector-repolho"><option value="0">Solução ácida · pH 3</option><option value="1" selected>Solução neutra · pH 7</option><option value="2">Solução básica · pH 10</option></select>
@@ -241,7 +284,7 @@
   <iframe src="https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_all.html?locale=pt_BR" title="Escala de pH — simulador interativo do PhET" loading="lazy" allowfullscreen></iframe>
 </section><aside class="content-sources" aria-label="Referências bibliográficas de pH e pOH"><h3>Referências deste conteúdo</h3><p>BROWN, T. L. et al. <cite>Química: a ciência central.</cite> 13. ed. Pearson, 2016.</p><p>FLOWERS, P. et al. <cite>Chemistry 2e.</cite> Houston: OpenStax, 2019. Seção 14.2. <a href="https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh" target="_blank" rel="noopener noreferrer">Ler a fonte ↗</a>. Acesso em: 23 out. 2026.</p><p>AMERICAN CHEMICAL SOCIETY. <cite>Red Cabbage Indicator.</cite> <a href="https://www.acs.org/education/activities/red-cabbage-indicator.html" target="_blank" rel="noopener noreferrer">Consultar atividade ↗</a></p></aside></div></section>
 
-    <section class="section shell videos-section" id="videos" data-page="videos"><div class="section-top"><span class="kicker lime">05 / EXPERIMENTOS EM VÍDEO</span><h2>Vídeos do grupo</h2><p>Espaço para dois registros audiovisuais a serem produzidos pela equipe: um experimento prático seguro e uma observação de um fenômeno cotidiano, abordando temas diferentes.</p></div><div class="video-grid"><article class="video-card"><div class="video-display"><div class="video-noise"></div><div class="video-center"><span class="video-placeholder-icon">▶</span><strong>Vídeo do experimento</strong><small>Espaço reservado para gravação autoral</small></div><span class="video-time">VÍDEO 01 / CINÉTICA</span></div><div class="video-description"><span class="video-category">EXPERIMENTO PRÁTICO</span><h3>Investigando a velocidade</h3><p>A equipe apresentará um experimento seguro envolvendo um dos fatores da cinética química, com explicação das observações.</p></div></article><article class="video-card"><div class="video-display video-two"><div class="video-noise"></div><div class="video-center"><span class="video-placeholder-icon">▶</span><strong>Vídeo do cotidiano</strong><small>Espaço reservado para gravação autoral</small></div><span class="video-time">VÍDEO 02 / EQUILÍBRIO & pH</span></div><div class="video-description"><span class="video-category">OBSERVAÇÃO COTIDIANA</span><h3>Química além do laboratório</h3><p>A equipe explicará um fenômeno químico cotidiano associado ao equilíbrio ou à acidez, complementando o primeiro vídeo.</p></div></article></div></section>
+    <section class="section shell videos-section" id="videos" data-page="videos"><div class="section-top"><span class="kicker lime">05 / EXPERIMENTOS EM VÍDEO</span><h2>Vídeos do grupo</h2><p>Espaço para dois registros audiovisuais a serem produzidos pela equipe: um experimento prático seguro e uma observação de um fenômeno cotidiano, abordando temas diferentes.</p></div><div class="video-grid"><article class="video-card"><div class="video-display"><span class="film-status">Aguardando gravação</span></div><div class="video-description"><span class="video-category">EXPERIMENTO PRÁTICO</span><h3>Investigando a velocidade</h3><p>A equipe apresentará um experimento seguro envolvendo um dos fatores da cinética química, com explicação das observações.</p></div></article><article class="video-card"><div class="video-display video-two"><span class="film-status">Aguardando gravação</span></div><div class="video-description"><span class="video-category">OBSERVAÇÃO COTIDIANA</span><h3>Química além do laboratório</h3><p>A equipe explicará um fenômeno químico cotidiano associado ao equilíbrio ou à acidez, complementando o primeiro vídeo.</p></div></article></div></section>
 
     <section class="section enem-section" id="enem" data-page="enem"><div class="shell"><div class="section-top"><span class="kicker sky">06 / DE OLHO NO ENEM</span><h2>Questões do ENEM</h2><p>Quatro exercícios adaptados de provas do ENEM. Marque uma alternativa e abra o gabarito quando quiser conferir.</p></div><div class="question-tabs" role="group" aria-label="Filtrar questões"><button class="q-tab active" data-filter="all">Todas <span>04</span></button><button class="q-tab" data-filter="cinetica">Cinética <span>02</span></button><button class="q-tab" data-filter="equilibrio">Equilíbrio <span>02</span></button></div><div class="questions">
       <article class="question" data-category="cinetica" data-answer="D"><div class="question-meta"><span class="q-label">CINÉTICA QUÍMICA</span><span>ENEM 2020 · Q110 · Caderno azul</span></div><h3>Nanomateriais na indústria</h3><fieldset class="exam-options"><legend>Uma indústria usa nanopartículas de um catalisador sólido para acelerar uma reação. Em comparação com a mesma massa do catalisador em pedaços maiores, qual propriedade das nanopartículas ajuda a explicar esse efeito?</legend><label class="q-option exam-option"><input type="radio" name="questao-1" value="A"><b aria-hidden="true">A</b><span><span class="sr-only">A. </span>Maior massa total do catalisador</span></label><label class="q-option exam-option"><input type="radio" name="questao-1" value="B"><b aria-hidden="true">B</b><span><span class="sr-only">B. </span>Menor concentração dos reagentes</span></label><label class="q-option exam-option"><input type="radio" name="questao-1" value="C"><b aria-hidden="true">C</b><span><span class="sr-only">C. </span>Menor área exposta aos reagentes</span></label><label class="q-option exam-option"><input type="radio" name="questao-1" value="D"><b aria-hidden="true">D</b><span><span class="sr-only">D. </span>Maior superfície de contato</span></label><label class="q-option exam-option"><input type="radio" name="questao-1" value="E"><b aria-hidden="true">E</b><span><span class="sr-only">E. </span>Maior energia de ativação</span></label></fieldset><p class="exam-feedback" role="status"></p><details class="exam-answer"><summary><span class="answer-closed">Mostrar gabarito e resolução</span><span class="answer-open">Ocultar gabarito e resolução</span></summary><div class="q-answer"><strong>Alternativa D — Maior superfície de contato</strong><p>Nanopartículas expõem uma área de contato muito grande em relação ao seu volume. Isso facilita a interação entre reagentes e superfície catalítica, aumentando a velocidade do processo. Um catalisador também fornece um caminho com menor energia de ativação.</p><a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2020" target="_blank" rel="noopener noreferrer">Consultar prova oficial de 2020 ↗</a></div></details><p class="question-source"><strong>Fonte:</strong> INEP. <cite>ENEM 2020 · Q110 · Caderno azul — prova e gabarito.</cite> Brasília, DF: Inep. Resumo e resolução elaborados pela equipe. <a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2020" target="_blank" rel="noopener noreferrer">Consultar original ↗</a>. Acesso em: 23 out. 2026.</p></article>

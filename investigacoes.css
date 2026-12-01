@@ -88,35 +88,68 @@
 .chapter-cover img { width: 100%; height: 100%; max-height: 440px; min-height: 0; object-fit: cover; object-position: center 42%; }
 .story-action { display: inline-flex; align-items: center; gap: 18px; padding: 9px 14px; border-radius: 6px; background: var(--chapter-tint); color: var(--chapter-dark); font-weight: 700; }
 .story-source { display: block; width: fit-content; margin-top: 14px; font-size: .8rem; color: #d0dcd6; text-decoration: underline; }
+/* Bancadas. A ilustração divide o painel com o controle e a leitura. */
 .case-workshop {
-  display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: clamp(18px, 4vw, 44px);
-  margin: 22px 0 0; padding: clamp(20px, 3vw, 34px);
-  border: 1px solid var(--border); border-radius: 16px; background: var(--surface);
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  grid-template-areas: "scene intro" "scene measure";
+  align-content: center;
+  gap: 0 clamp(24px, 4vw, 54px);
+  padding: clamp(18px, 3vw, 36px);
+  margin: 24px 0 0;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: linear-gradient(115deg, var(--chapter-tint), var(--surface) 72%);
 }
 .split-section .case-workshop { margin-top: 0; }
-.workshop-intro h3, .case-practice h3 { margin: 0 0 8px; font-size: clamp(1.18rem, 2.2vw, 1.65rem); line-height: 1.2; }
-.workshop-intro p, .case-practice p { margin: 0; color: var(--muted); line-height: 1.65; }
-.workshop-instrument { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: clamp(12px, 2vw, 24px); }
-.instrument-controls { min-width: 0; }
-.instrument-controls label { display: block; margin-bottom: 6px; font-weight: 700; font-size: .87rem; }
-.instrument-controls input { display: block; width: 100%; accent-color: #325e56; }
-.instrument-controls select { width: 100%; padding: 9px 4px; color: var(--text); background: #edf2ed; border: 1px solid #8da59b; border-radius: 6px; font: inherit; font-size: .86rem; }
-.range-ticks { display: flex; justify-content: space-between; color: var(--muted); font-size: .72rem; }
-.instrument-controls output { display: block; margin-top: 8px; }
-.instrument-controls output strong, .instrument-controls output span { display: block; }
-.instrument-controls output strong { font-size: 1.26rem; }
-.instrument-controls output span { color: var(--muted); font-size: .86rem; }
-.instrument-visual { display: grid; place-items: center; min-height: 124px; padding: 12px; border-radius: 10px; background: var(--chapter-dark); }
-.case-maca .instrument-drawing { width: min(100%, 96px); aspect-ratio: 1; display: grid; grid-template-columns: repeat(var(--cuts,1),1fr); gap: 3px; }
-.case-maca .instrument-drawing i { background: #edd7a7; border: 1px solid #c59d6e; border-radius: 3px; }
-.case-gas .instrument-drawing, .case-repolho .instrument-drawing {
-  width: min(75%, 76px); height: 94px; position: relative; overflow: hidden; border: 2px solid #c7d6d5; border-radius: 4px 4px 14px 14px; background: #ffffff0c;
+.workshop-intro { grid-area: intro; align-self: end; }
+.workshop-intro h3 {
+  font: 500 clamp(27px, 3.2vw, 42px)/1.04 Georgia, serif;
+  letter-spacing: -.038em;
+  margin: 0 0 10px;
+  color: var(--chapter-dark);
 }
-.case-gas .instrument-drawing i, .case-repolho .instrument-drawing i {
-  position: absolute; bottom: 0; left: 0; width: 100%; height: var(--fill,22%); background: #afa9d8; border-top: 3px solid #d8d6ee;
+.workshop-intro p, .case-practice p { margin: 0; color: var(--muted); line-height: 1.6; }
+.case-practice h3 { margin: 0 0 8px; font-size: clamp(1.18rem, 2.2vw, 1.65rem); line-height: 1.2; }
+.workshop-instrument { display: contents; }
+.instrument-visual {
+  position: relative;
+  isolation: isolate;
+  grid-area: scene;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  overflow: hidden;
+  min-height: 310px;
+  background-color: var(--chapter-dark);
+  background-image: radial-gradient(ellipse at 48% 32%, #ffffff19, transparent 67%),
+    radial-gradient(circle, #ecfff024 1px, transparent 1.15px);
+  background-size: auto, 19px 19px;
 }
-.case-repolho .instrument-drawing i { height: 61%; background: var(--indicator,#a673bf); }
-@media (prefers-reduced-motion:no-preference) { .instrument-drawing i { transition: height .2s, background-color .2s; } }
+.instrument-visual svg { display: block; width: 100%; max-height: 360px; }
+.scene-shadow { fill: #0c1516; opacity: .27; }
+.scene-line { stroke: #c0cce3; fill: none; stroke-width: 1.3; }
+.scene-note { fill: #e6e7f1; font: 13px 'DM Sans', sans-serif; }
+.indicator-glass { opacity: .57; }
+.indicator-glass.sample-selected { opacity: 1; }
+.sample-mark { opacity: 0; }
+.sample-selected .sample-mark { opacity: 1; }
+@keyframes separate-cube {
+  from { transform: translate(var(--slide-x), var(--slide-y)); }
+  to { transform: translate(0, 0); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .fruit-piece { animation: separate-cube .34s ease-out both; }
+  .indicator-glass { transition: opacity .2s; }
+}
+.instrument-controls { grid-area: measure; align-self: start; margin-top: 16px; display: grid; min-width: 0; }
+.instrument-controls label { font-size: .9rem; font-weight: 700; margin-bottom: 5px; }
+.instrument-controls input { width: 100%; margin: 0; accent-color: var(--chapter-dark); min-height: 25px; }
+.range-ticks { display: flex; justify-content: space-between; padding-inline: 4px; color: var(--muted); font-size: .75rem; }
+.instrument-controls select { width: 100%; padding: 10px; border: 1px solid #98a9a1; border-radius: 8px; color: var(--text); background: #edf2ec; font: inherit; }
+.instrument-controls output { display: grid; margin-top: 15px; padding-top: 14px; border-top: 1px solid var(--border); }
+.instrument-controls output strong { color: var(--chapter-dark); font: 600 clamp(30px, 3.8vw, 50px)/1.06 'Space Grotesk', sans-serif; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.instrument-controls output span { color: var(--muted); font-size: .88rem; margin-top: 3px; }
 .case-practice { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin: 16px 0 34px; }
 .split-section .case-practice { margin: 0; }
 .case-practice > div { padding: clamp(16px,2.5vw,27px); border-left: 3px solid #89a99a; background: #e6ede8; border-radius: 0 12px 12px 0; }
@@ -132,8 +165,14 @@
 .case-practice .prediction-result:not(:empty) { margin-top: 8px; font-weight: 700; }
 @media (max-width:800px) {
   .hero .hero-copy { max-width: 70%; }
-  .case-workshop { grid-template-columns: 1fr; }
-  .workshop-instrument { grid-template-columns: minmax(100px,.6fr) 1fr; }
+  .case-workshop {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "scene" "measure";
+    gap: 16px;
+  }
+  .instrument-controls { margin-top: 0; }
+  .instrument-visual { min-height: 0; }
+  .instrument-visual svg { max-height: 275px; }
   .field-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 @media (max-width:620px) {
@@ -150,15 +189,6 @@
   .chapter-cover, .case-workshop { scroll-margin-top: 12px; }
 }
 
-.case-gas .instrument-drawing {
-  border-width: 0 0 2px 2px;
-  border-radius: 0;
-  background: repeating-linear-gradient(to top, transparent 0 21%, #ffffff38 21% 22%);
-}
-.case-gas .instrument-drawing i {
-  left: 19%; width: 56%; border-radius: 4px 4px 0 0;
-  background: linear-gradient(0deg,#8a8db6,#c4c3eb);
-}
 
 @media (max-width: 620px) {
   .main-nav, .main-nav.open {
@@ -178,4 +208,58 @@
   .hero .lab-editorial::after {
     background: linear-gradient(0deg,#102925 24%,#102925f7 43%,#102925b8 68%,#10292520 100%);
   }
+}
+
+/* Tratamento editorial das seções de apoio */
+:where(.enem-section, .videos-section, .team-section, .refs-section) .section-top {
+  border-bottom: 1px solid #9eb1a9;
+  padding: 6px 0 clamp(16px, 2.5vw, 30px);
+  margin-bottom: clamp(18px, 2.5vw, 30px);
+}
+:where(.enem-section, .videos-section, .team-section, .refs-section) .section-top h2 {
+  color: #243e3a;
+  font: 500 clamp(32px, 5vw, 60px)/1.05 Georgia, serif;
+  letter-spacing: -.045em;
+}
+.enem-section .question {
+  padding: clamp(18px, 2.6vw, 30px);
+  background: #e9ede6;
+  border-radius: 5px 17px 17px 5px;
+  border-inline-start: 5px solid #74978a;
+}
+.enem-section .question[data-category="equilibrio"] { border-inline-start-color: #998cb2; }
+.question h3 { font: 500 clamp(21px, 2.3vw, 29px)/1.15 Georgia, serif; letter-spacing: -.025em; }
+.exam-option { border-radius: 9px; }
+.exam-option > b { display: inline-grid; place-items: center; min-width: 24px; height: 24px; border: 1px solid #a2b7ac; border-radius: 6px; }
+.video-card .video-display {
+  display: flex; align-items: end; justify-content: start; padding: 22px;
+  background: linear-gradient(0deg,#0d2426ce,transparent 74%), url('laboratorio.webp') center 55%/cover;
+  border-block: 9px solid #233739;
+}
+.video-card .video-display.video-two {
+  background: linear-gradient(0deg,#242433c9,transparent 74%), url('imagens/gas.webp') center 40%/cover;
+}
+.film-status { color: #f3f3ed; background: #172729df; border: 1px solid #a4bab45c; border-radius: 5px; padding: 4px 9px; font-size: .8rem; }
+.video-description h3, .team-details h3 { font: 500 clamp(20px, 2.2vw, 29px)/1.12 Georgia, serif; letter-spacing: -.025em; }
+.team-grid { gap: clamp(12px, 2vw, 22px); grid-template-columns: repeat(3,minmax(0,1fr)); }
+.team-card { padding: 8px; background: #eef1e9; border-radius: 5px; box-shadow: 0 5px 14px #1e37390a; }
+.team-card .team-photo { border-radius: 2px; overflow: hidden; }
+.team-details { padding: 13px 8px 10px; }
+.refs-grid { display: block; }
+.refs-grid .ref-card {
+  display: grid;
+  grid-template-columns: minmax(85px,.65fr) minmax(150px,1fr) minmax(0,2fr);
+  align-items: baseline; gap: 10px 25px;
+  min-height: 0; border: 0; border-bottom: 1px solid #adbfba;
+  border-radius: 0; background: transparent; padding: 20px 3px; box-shadow: none;
+}
+.ref-card span, .ref-card p { margin: 0; }
+.ref-card strong { font-size: .98rem; }
+.refs-grid .ref-card p { font-size: .9rem; }
+@media (max-width: 680px) {
+  .team-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .team-details { padding-inline: 2px; }
+  .team-details h3 { font-size: 1.14rem; }
+  .team-details p { font-size: .8rem; }
+  .refs-grid .ref-card { grid-template-columns: 1fr; gap: 5px; }
 }
