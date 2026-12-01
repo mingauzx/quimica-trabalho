@@ -302,3 +302,26 @@ h1, h2, h3, .brand { font-family: 'Space Grotesk', Arial, sans-serif; }
   .hero-copy h1 { font-size: clamp(32px, 8vw, 44px); }
   .topic-card { padding: 16px; }
 }
+
+
+/* Questões de múltipla escolha */
+.exam-options { display: grid; gap: 8px; min-width: 0; border: 0; margin: 0 0 18px; padding: 0; }
+.exam-options legend { padding: 0; margin: 0 0 14px; color: var(--text); font-size: .92rem; }
+.exam-option { display: flex; align-items: center; gap: 9px; margin: 0; cursor: pointer; }
+.exam-option input { flex: none; margin: 0; accent-color: #315b7c; }
+.exam-option:hover, .exam-option:has(input:checked) { border-color: #7199b6; background: #cbddeb; }
+.exam-answer { margin-top: auto; }
+.exam-answer summary {
+  cursor: pointer;
+  padding: 10px 13px;
+  border: 1px solid #a3bdcf;
+  border-radius: 8px;
+  color: #24466f;
+  background: #d6e5ef;
+  font-weight: 700;
+  font-size: .88rem;
+}
+.exam-answer summary:focus-visible { outline: 3px solid #315b7c; outline-offset: 3px; }
+.exam-answer .answer-open, .exam-answer[open] .answer-closed { display: none; }
+.exam-answer[open] .answer-open { display: inline; }
+.exam-answer .q-answer { margin-top: 10px; }

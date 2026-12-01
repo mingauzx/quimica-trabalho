@@ -131,9 +131,3 @@ document.querySelectorAll('.q-tab').forEach(btn=>btn.addEventListener('click',()
   btn.classList.add('active');
   document.querySelectorAll('.question').forEach(q=>{q.hidden=btn.dataset.filter!=='all'&&q.dataset.category!==btn.dataset.filter});
 }));
-document.querySelectorAll('.resolve').forEach(btn=>btn.addEventListener('click',()=>{
-  const expanded=btn.getAttribute('aria-expanded')==='true';
-  btn.setAttribute('aria-expanded',String(!expanded));
-  btn.lastElementChild.textContent=expanded?'＋':'−';
-  btn.nextElementSibling.hidden=expanded;
-}));
