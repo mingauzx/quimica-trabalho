@@ -9,6 +9,32 @@ window.addEventListener('scroll', () => {
 const sections = [...document.querySelectorAll('main > [data-page]')];
 const navigation = [...$('main-nav').querySelectorAll('a')];
 
+const learningPath = ['explorar', 'cinética', 'equilibrio', 'ph', 'enem'];
+const chapterLabels = new Map(navigation.map(link => [
+  decodeURIComponent(link.hash.slice(1)), link.textContent.trim()
+]));
+chapterLabels.set('explorar', 'Conteúdos');
+
+function chapterLink(id, forward) {
+  const link = document.createElement('a');
+  link.href = '#' + id;
+  const label = chapterLabels.get(id);
+  link.className = forward ? 'chapter-next' : 'chapter-previous';
+  link.textContent = forward ? label + ' →' : '← ' + label;
+  return link;
+}
+
+learningPath.slice(1).forEach((id, index) => {
+  const section = $(id);
+  const controls = document.createElement('nav');
+  controls.className = 'chapter-nav';
+  controls.setAttribute('aria-label', 'Navegação entre conteúdos');
+  controls.append(chapterLink(learningPath[index], false));
+  const next = learningPath[index + 2];
+  if (next) controls.append(chapterLink(next, true));
+  (section.querySelector(':scope > .shell') || section).append(controls);
+});
+
 function showPage() {
   let targetId = 'inicio';
   try {
