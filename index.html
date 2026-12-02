@@ -14,8 +14,10 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="school.css" />
   <link rel="stylesheet" href="investigacoes.css" />
+  <link rel="stylesheet" href="bancada.css" />
   <script src="script.js" defer></script>
   <script src="investigacoes.js" defer></script>
+  <script src="bancada.js" defer></script>
   <style>
     .experiment-player { display: block; width: min(100%, 320px); aspect-ratio: 9 / 16; height: auto; margin: 0 auto; border: 0; background: #15272b; }
     .video-card .film-link { display: inline-block; margin-top: .8rem; text-decoration: underline; text-underline-offset: .2em; }
@@ -46,26 +48,70 @@
         <span class="eyebrow"><span class="status-dot"></span> IFMS · QUÍMICA 3</span>
         <h1>Química <em>em Movimento</em></h1>
         <p>O que uma maçã cortada, uma garrafa com gás e um repolho-roxo revelam sobre química? Explore os fenômenos, teste suas previsões e pratique com questões do ENEM.</p>
-        <div class="hero-actions"><a href="#explorar" class="btn btn-primary">Explorar os temas ↓</a><a href="#enem" class="btn btn-text">Praticar para o ENEM</a></div>
+        <div class="hero-actions"><a href="#explorar" class="btn btn-primary">Experimentar na bancada ↓</a><a href="#enem" class="btn btn-text">Praticar para o ENEM</a></div>
         
       </div>
       <figure class="lab-editorial" aria-hidden="true"><img src="laboratorio.webp" alt="" width="1120" height="747" fetchpriority="high"></figure>
     </section>
 
     <section class="section shell topics" id="explorar" data-page="inicio">
-      <div class="field-heading"><h2>Química no cotidiano</h2><p>Escolha um fenômeno para investigar.</p></div>
-<div class="field-grid"><a class="field-card case-maca" href="#cinética">
-  <img src="imagens/maca.webp" width="506" height="1024" alt="" loading="lazy">
-  <div><span>Cinética química</span><h3>Por que a maçã escurece?</h3><b aria-hidden="true">↗</b></div>
-</a>
-<a class="field-card case-gas" href="#equilibrio">
-  <img src="imagens/gas.webp" width="506" height="1024" alt="" loading="lazy">
-  <div><span>Equilíbrio químico</span><h3>O gás escondido na bebida</h3><b aria-hidden="true">↗</b></div>
-</a>
-<a class="field-card case-repolho" href="#ph">
-  <img src="imagens/repolho.webp" width="506" height="1024" alt="" loading="lazy">
-  <div><span>Equilíbrio iônico e pH</span><h3>As cores de um indicador natural</h3><b aria-hidden="true">↗</b></div>
-</a></div>
+      <div class="field-heading desk-heading">
+        <h2 id="desk-title">Bancada do cotidiano</h2>
+        <p>Escolha uma amostra e faça o teste.</p>
+      </div>
+      <section class="desk" aria-labelledby="desk-title">
+        <div class="desk-samples" role="group" aria-label="Escolha do experimento">
+          <button type="button" data-open="maca" aria-pressed="true"><img src="imagens/maca.webp" alt=""><span><small>Cinética</small>Maçã cortada</span></button>
+          <button type="button" data-open="gas" aria-pressed="false"><img src="imagens/gas.webp" alt=""><span><small>Equilíbrio</small>Água com gás</span></button>
+          <button type="button" data-open="repolho" aria-pressed="false"><img src="imagens/repolho.webp" alt=""><span><small>Acidez</small>Repolho-roxo</span></button>
+        </div>
+        <article class="trial case-maca" data-trial="maca">
+          <div class="observation apple-study" aria-hidden="true">
+            <div class="specimen"><div class="apple-half"><i></i></div><span>Ao ar livre</span></div>
+            <div class="specimen"><div class="apple-half cold"><i></i></div><span>Na geladeira</span></div>
+          </div>
+          <div class="trial-notes">
+            <h3>Duas fatias, o mesmo relógio.</h3>
+            <p>As duas estão em contato com o ar. Avance o tempo para comparar a polpa em temperatura ambiente e na geladeira.</p>
+            <label class="trial-label" for="apple-time">Tempo após o corte <output id="apple-clock" for="apple-time">0 min</output></label>
+            <input id="apple-time" type="range" min="0" max="60" step="5" value="0">
+            <p class="trial-result" id="apple-result">As duas fatias acabaram de ser cortadas.</p>
+            <small>Modelo ilustrativo. A cor real varia com a fruta e a temperatura.</small>
+            <a class="trial-link" href="#cinética">Investigar a cinética <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="trial case-gas" data-trial="gas" hidden>
+          <div class="observation soda-study" aria-hidden="true">
+            <div class="soda-vessel"><i class="bottle-cap"></i><div class="bottle-neck"></div><div class="bottle-body"><div class="soda-water"></div><div class="sparkles"></div><b>CO₂</b></div></div>
+            <span class="glass-label">Garrafa fechada</span>
+          </div>
+          <div class="trial-notes">
+            <h3>O que a tampa segura?</h3>
+            <p>Abra a garrafa e acompanhe o gás que sai da bebida quando a pressão acima do líquido diminui.</p>
+            <button type="button" class="trial-action" id="bottle-action">Abrir a garrafa</button>
+            <p class="trial-result" id="bottle-result" role="status">Com a tampa fechada, o CO₂ dissolvido está em equilíbrio com o gás acima da bebida.</p>
+            <a class="trial-link" href="#equilibrio">Investigar o equilíbrio <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="trial case-repolho" data-trial="repolho" hidden>
+          <div class="observation pigment-study" aria-hidden="true">
+            <div class="beaker"><div class="infusion"></div><div class="graduations"></div></div>
+            <span class="glass-label">Extrato em água</span>
+          </div>
+          <div class="trial-notes">
+            <h3>Que cor aparece no copo?</h3>
+            <p>Teste o extrato de repolho-roxo em três amostras. Cada escolha prepara um copo novo.</p>
+            <div class="trial-choices" role="group" aria-label="Amostra para o indicador">
+              <button type="button" data-liquid="agua" aria-pressed="true">Água pura</button>
+              <button type="button" data-liquid="vinagre" aria-pressed="false">Vinagre</button>
+              <button type="button" data-liquid="bicarbonato" aria-pressed="false">Bicarbonato em água</button>
+            </div>
+            <p class="trial-result" id="pigment-result" role="status">Violeta. Em água pura, o extrato mostra a cor de referência para o meio neutro.</p>
+            <small>As cores são aproximadas e dependem do preparo.</small>
+            <a class="trial-link" href="#ph">Investigar o pH <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </section>
       <div class="home-resources" aria-label="Materiais do trabalho">
         <a href="#videos"><strong>Vídeos do grupo</strong><span>Experiências do trabalho</span><b aria-hidden="true">↗</b></a>
         <a href="#enem"><strong>Praticar para o ENEM</strong><span>Quatro questões com resolução comentada</span><b aria-hidden="true">↗</b></a>
