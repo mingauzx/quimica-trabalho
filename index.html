@@ -18,6 +18,8 @@
   <script src="script.js" defer></script>
   <script src="investigacoes.js" defer></script>
   <script src="bancada.js" defer></script>
+  <script src="atividades.js" defer></script>
+  <link rel="stylesheet" href="atividades.css">
   <style>
     .experiment-player { display: block; width: min(100%, 320px); aspect-ratio: 9 / 16; height: auto; margin: 0 auto; border: 0; background: #15272b; }
     .video-card .film-link { display: inline-block; margin-top: .8rem; text-decoration: underline; text-underline-offset: .2em; }
@@ -48,7 +50,7 @@
         <span class="eyebrow"><span class="status-dot"></span> IFMS · QUÍMICA 3</span>
         <h1>Química <em>em Movimento</em></h1>
         <p>O que uma maçã cortada, uma garrafa com gás e um repolho-roxo revelam sobre química? Explore os fenômenos, teste suas previsões e pratique com questões do ENEM.</p>
-        <div class="hero-actions"><a href="#explorar" class="btn btn-primary">Experimentar na bancada ↓</a><a href="#enem" class="btn btn-text">Praticar para o ENEM</a></div>
+        <div class="hero-actions"><a href="#explorar" class="btn btn-primary">Experimentar na bancada ↓</a><a href="#enem" class="btn btn-text">Praticar para o ENEM</a><a href="#amostra-misteriosa" class="lab-invite">Resolver o mistério <span aria-hidden="true">↗</span></a></div>
         
       </div>
       <figure class="lab-editorial" aria-hidden="true"><img src="laboratorio.webp" alt="" width="1120" height="747" fetchpriority="high"></figure>
@@ -112,6 +114,25 @@
           </div>
         </article>
       </section>
+      <section id="amostra-misteriosa" class="mystery" aria-labelledby="mystery-title">
+        <div class="mystery-scene" aria-hidden="true">
+          <div class="specimen-bottle"><div class="stopper"></div><div class="specimen-neck"></div><div class="specimen-glass"><div class="specimen-fluid"></div><div class="specimen-tag">Amostra <b id="sample-letter">A</b></div></div></div>
+          <div class="assay-strip"><i></i><i></i><i></i></div>
+          <div class="meter-slip"><small>Medidor de pH</small><strong id="meter-number">—</strong></div>
+        </div>
+        <div class="mystery-notes">
+          <div class="case-counter" id="case-counter">Amostra 1 de 3</div>
+          <h2 id="mystery-title">O frasco sem rótulo</h2>
+          <p>Três frascos perderam o rótulo. Teste uma porção de cada amostra e descubra qual contém limão, água pura ou bicarbonato dissolvido.</p>
+          <div class="assay-actions" role="group" aria-label="Testes da amostra"><button type="button" id="indicator-test">Usar indicador de repolho</button><button type="button" id="meter-test">Medir o pH</button></div>
+          <p class="lab-evidence" id="lab-evidence" role="status">Escolha um teste para colher a primeira pista.</p>
+          <fieldset class="guess-options"><legend>Que amostra é essa?</legend>
+            <button type="button" data-guess="limao">Limão</button><button type="button" data-guess="agua">Água pura</button><button type="button" data-guess="base">Bicarbonato em água</button>
+          </fieldset>
+          <p id="mystery-feedback" role="status"></p><button type="button" id="next-sample" hidden>Próxima amostra →</button>
+        </div>
+      </section>
+      <nav class="lab-shortcuts" aria-label="Experimentos dos capítulos"><a href="#perfil-energia">Percorrer a curva de energia ↗</a><a href="#tempo-equilibrio">Avançar o equilíbrio ↗</a><a href="#serie-diluicao">Preparar uma diluição ↗</a></nav>
       <div class="home-resources" aria-label="Materiais do trabalho">
         <a href="#videos"><strong>Vídeos do grupo</strong><span>Experiências do trabalho</span><b aria-hidden="true">↗</b></a>
         <a href="#enem"><strong>Praticar para o ENEM</strong><span>Quatro questões com resolução comentada</span><b aria-hidden="true">↗</b></a>
@@ -164,7 +185,7 @@
 </div>
       <div class="topic-heading"><span class="kicker lime">02 / CINÉTICA QUÍMICA</span><h3 class="theory-heading">O que controla a velocidade?</h3><p>A cinética química investiga a velocidade das transformações e os fatores que a influenciam. Para reagir, as partículas precisam se encontrar em condições adequadas — é a ideia das <strong>colisões efetivas</strong>.</p><div class="factor-list"><div><span class="factor-icon">◉</span><div><b>Temperatura</b><small>O aquecimento aumenta a energia cinética e a fração de colisões com energia suficiente para reagir.</small></div></div><div><span class="factor-icon">▦</span><div><b>Superfície de contato</b><small>Uma área mais exposta pode facilitar o contato entre reagentes.</small></div></div><div><span class="factor-icon">✳</span><div><b>Catalisadores</b><small>Oferecem um caminho reacional de menor energia de ativação.</small></div></div><div><span class="factor-icon">◎</span><div><b>Concentração</b><small>Mais partículas por volume podem elevar a frequência de encontros.</small></div></div></div></div>
       <div class="lab-panel"><div class="lab-top"><div><span class="live-pill"><span class="live-dot"></span> SIMULADOR</span><h3>Laboratório de cinética</h3><p>Explore como os fatores podem influenciar a rapidez de uma reação.</p></div><span class="lab-symbol">↗</span></div><div class="simulation-stage"><div class="simulation-label"><span>VISUALIZAÇÃO DE PARTÍCULAS</span><span>MODELO ILUSTRATIVO</span></div><div id="particles" class="particles" aria-hidden="true"></div><div class="stage-floor"></div></div><div class="lab-controls"><div class="range-heading"><label for="temperature">Temperatura ilustrativa</label><output id="temperature-value" for="temperature">40 °C</output></div><input id="temperature" type="range" min="10" max="90" value="40" step="10"/><div class="toggle-line"><span>Superfície de contato maior</span><label class="switch"><input type="checkbox" aria-label="Superfície de contato maior" id="surface"/><span></span></label></div><div class="toggle-line"><span>Presença de catalisador</span><label class="switch"><input type="checkbox" aria-label="Presença de catalisador" id="catalyst"/><span></span></label></div><div class="simulation-result"><div><small>ÍNDICE DE VELOCIDADE RELATIVA</small><strong id="speed-value">1,0×</strong></div><div class="meter"><span id="speed-bar"></span></div></div><p class="lab-disclaimer">Modelo conceitual para aprendizagem. Os valores não representam medições experimentais nem uma lei universal.</p></div></div>
-    <figure class="study-chart energy-chart">
+    <figure class="study-chart energy-chart" id="perfil-energia">
   <h4>O caminho da reação</h4>
   <svg viewBox="0 0 340 174" role="img" aria-label="O caminho catalisado tem um pico de energia menor e os mesmos níveis de energia iniciais e finais.">
     <path class="chart-grid" d="M40 37H312 M40 70H312 M40 103H312 M40 136H312"/>
@@ -173,6 +194,7 @@
     <path class="chart-second" d="M46 115 C108 115 116 73 173 73 S236 132 308 132"/>
     <text x="45" y="18">Energia</text><text x="312" y="163" text-anchor="end">Progresso da reação →</text>
   </svg>
+  <div class="graph-reader"><label for="energy-position">Percorrer a reação</label><input id="energy-position" type="range" min="0" max="100" value="0"><output id="energy-reading" for="energy-position"></output></div>
   <div class="chart-legend"><span>Sem catalisador</span><span>Com catalisador</span></div>
   <figcaption>O catalisador oferece um caminho com menor energia de ativação. Os níveis de energia dos reagentes e dos produtos ficam iguais aos do caminho original.</figcaption>
 </figure><aside class="content-sources" aria-label="Referências bibliográficas de cinética química"><h3>Referências deste conteúdo</h3><p>BROWN, T. L. et al. <cite>Química: a ciência central.</cite> 13. ed. Pearson, 2016.</p><p>FLOWERS, P. et al. <cite>Chemistry 2e.</cite> Houston: OpenStax, 2019. Seção 12.2. <a href="https://openstax.org/books/chemistry-2e/pages/12-2-factors-affecting-reaction-rates" target="_blank" rel="noopener noreferrer">Ler a fonte ↗</a>. Acesso em: 23 out. 2026.</p><p>UNIVERSITY OF WISCONSIN–MADISON. <cite>Apple Browning Experiment.</cite> <a href="https://health.extension.wisc.edu/files/2024/11/Apple-Browning-Experiment.pdf" target="_blank" rel="noopener noreferrer">Consultar atividade ↗</a></p></aside></section>
@@ -227,8 +249,9 @@
   <div class="case-calculation"><h3>Como prever o sentido de uma reação?</h3><p>Para uma reação modelo A ⇌ B, suponha Kc = 2. Se [A] = 0,50 mol/L e [B] = 0,25 mol/L no instante observado, calcule o quociente Qc com as concentrações desse instante.</p>
     <details><summary>Ver cálculo e interpretação</summary><p class="case-formula">Qc = [B] / [A] = 0,25 / 0,50 = 0,50</p><p>Como Qc < Kc, a reação favorece a formação de B até o quociente atingir 2. Se Qc fosse maior que Kc, o sentido favorecido seria o inverso.</p></details>
   </div>
-</div><div class="section-top"><span class="kicker sky">03 / EQUILÍBRIO QUÍMICO</span><h3 class="theory-heading">Quando as velocidades se igualam</h3><p>Em uma reação reversível, reagentes formam produtos e os produtos também podem voltar a formar reagentes. No equilíbrio dinâmico, as velocidades dos dois sentidos se igualam — não significa que as quantidades sejam necessariamente iguais.</p></div><section class="equilibrium-atlas" aria-labelledby="atlas-title">
+</div><div class="section-top"><span class="kicker sky">03 / EQUILÍBRIO QUÍMICO</span><h3 class="theory-heading">Quando as velocidades se igualam</h3><p>Em uma reação reversível, reagentes formam produtos e os produtos também podem voltar a formar reagentes. No equilíbrio dinâmico, as velocidades dos dois sentidos se igualam — não significa que as quantidades sejam necessariamente iguais.</p></div><section id="tempo-equilibrio" class="equilibrium-atlas" aria-labelledby="atlas-title">
   <div class="atlas-intro"><h3 id="atlas-title">Equilíbrio em dois gráficos</h3><p>Veja como as velocidades e as concentrações mudam ao longo do tempo num sistema que parte de reagentes. Os gráficos são qualitativos.</p></div>
+  <div class="graph-reader"><label for="equilibrium-time">Avançar o tempo nos dois gráficos</label><input id="equilibrium-time" type="range" min="0" max="100" value="0"><output id="equilibrium-reading" for="equilibrium-time"></output></div>
   <div class="atlas-graphs"><figure class="study-chart">
   <h4>Velocidade das reações</h4>
   <svg viewBox="0 0 340 192" role="img" aria-label="As velocidades direta e inversa convergem para o mesmo patamar.">
@@ -326,7 +349,15 @@
     <li><b>pH 6</b><span>10⁻⁶ mol/L</span></li>
     <li><b>pH 5</b><span>10⁻⁵ mol/L</span></li>
   </ol>
-</figure><section class="ph-embed" id="simulador-ph" aria-labelledby="simulador-ph-title">
+</figure>
+<section class="dilution" id="serie-diluicao" aria-labelledby="dilution-title">
+  <div class="dilution-intro"><h3 id="dilution-title">Uma pipeta, quatro concentrações</h3><p>Você começa com um ácido forte de pH 2. A cada etapa, transfere 10 mL do último frasco e completa com água até 100 mL.</p></div>
+  <ol class="flask-rack" aria-label="Frascos da série"></ol>
+  <p class="dilution-reading" id="dilution-reading" role="status"></p>
+  <div class="dilution-controls"><button id="dilute" type="button">Preparar próxima diluição</button><button id="reset-dilution" type="button">Recomeçar</button></div>
+  <small>Modelo de ácido forte diluído a 25 °C. A intensidade da cor representa a concentração.</small>
+</section>
+<section class="ph-embed" id="simulador-ph" aria-labelledby="simulador-ph-title">
   <div class="ph-embed-header">
     <div><h3 id="simulador-ph-title">Simulador de escala de pH</h3><p>Compare soluções e explore como a diluição altera a concentração de íons. Simulação do PhET, Universidade do Colorado Boulder.</p></div>
     <a href="https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_all.html?locale=pt_BR" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Abrir em nova aba ↗</a>
